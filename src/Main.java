@@ -1,13 +1,17 @@
 public class Main {
     public static void main(String[] args) {
         System.out.println("==== 소환사의 협곡에 오신 것을 환영합니다. ====");
-        Garen garen = new Garen("가렌", 5, 620, 50, 20);
-        Ashe ashe = new Ashe("애쉬", 5, 310, 80, 10);
+
+        Champion ashe = new Ashe("애쉬", 200, 80, 20);
+        Champion garen = new Garen("가렌", 320, 30, 40);
 
         System.out.println("=== 전투 시작 ===");
-        garen.basicAttackToAshe(ashe);
-        ashe.basicAttackToGaren(garen);
-        garen.basicAttackToAshe(ashe);
+
+        ashe.basicAttack(garen);
+        garen.basicAttack(ashe);
+
+        ashe.useQ(garen);
+        garen.useQ(ashe);
 
         System.out.println("=== 전투 종료 ===");
         System.out.println("=== 전투 결과 ===");
