@@ -3,21 +3,19 @@ public class Main {
         System.out.println("==== 소환사의 협곡에 오신 것을 환영합니다. ====");
 
         Champion ashe = new Ashe("애쉬", 200, 80, 20);
+        System.out.println(ashe.getCreatedCount());
         Champion garen = new Garen("가렌", 320, 30, 40);
+        System.out.println(garen.getCreatedCount());
 
-        System.out.println("=== 전투 시작 ===");
 
-        ashe.basicAttack(garen);
-        garen.basicAttack(ashe);
+        Champion winner = BattleUtils.pickHigherHp(garen, ashe);
+        System.out.println(winner);
 
-        ashe.useQ(garen);
-        garen.useQ(ashe);
+        GameLog.LogEntry entry = new GameLog.LogEntry("전투 시작");
+        entry.print();
 
-        System.out.println("=== 전투 종료 ===");
-        System.out.println("=== 전투 결과 ===");
-
-        System.out.println(garen);
-        System.out.println(ashe);
-
+        Summoner s = new Summoner("달리기반");
+        s.getName();   // OK
+        // s.name = "변경"; // 컴파일 에러
     }
 }

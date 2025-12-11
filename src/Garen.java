@@ -14,4 +14,6 @@ public class Garen extends Champion implements MeleeChampion{
         System.out.println(getName() + " 돌진!");
         target.takeDamage(50);
     }
+    // @Override
+    // public void levelUp() { ... } // final 이라 컴파일 에러
 }
