@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("==== 소환사의 협곡에 오신 것을 환영합니다. ====");
@@ -8,14 +10,10 @@ public class Main {
         System.out.println(garen.getCreatedCount());
 
 
-        Champion winner = BattleUtils.pickHigherHp(garen, ashe);
-        System.out.println(winner);
-
-        GameLog.LogEntry entry = new GameLog.LogEntry("전투 시작");
-        entry.print();
-
-        Summoner s = new Summoner("달리기반");
-        s.getName();   // OK
-        // s.name = "변경"; // 컴파일 에러
+        List<Garen> garens = new ArrayList<>();
+        Team<Garen> team = new Team();
+        team.add(garens.get(0));
+        //team.printTeam(garens);
+        team.printChampions(garens);
     }
 }
