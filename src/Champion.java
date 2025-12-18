@@ -79,6 +79,11 @@ public abstract class Champion {
         level++;
         System.out.println(name + " 레벨업! 현재 레벨: " + level);
     }
+    protected void checkAlive() {
+        if (hp <=0) {
+            throw new DeadChampionActionException(name +"은(는) 이미 사망했습니다!");
+        }
+    }
 
     public abstract void useQ(Champion target);
 }
